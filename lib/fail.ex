@@ -95,7 +95,7 @@ defmodule Bonfire.Fail do
         nil ->
           {nil, http_code, extra}
 
-        {name, message} ->
+        {name, _message} ->
           {status, message} = metadata(name, extra)
           {name, status, message}
       end
@@ -350,8 +350,6 @@ defmodule Bonfire.Fail do
 end
 
 defimpl Plug.Exception, for: Bonfire.Fail do
-  import Untangle
-
   def status(%{status: code} = _exception) do
     # info(exception, "return right code")
     code
