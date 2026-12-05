@@ -74,7 +74,7 @@ defmodule Bonfire.Fail do
   # Handle Different Errors
   # -----------------------
 
-  defp handle(reason, extra \\ nil, struct \\ Fail)
+  # defp handle(reason, extra, struct)
 
   defp handle(reason, %Ecto.Changeset{} = changeset, struct),
     do: handle(reason, changeset_message(changeset), struct)
@@ -150,7 +150,7 @@ defmodule Bonfire.Fail do
     String.trim(message, "\"")
   end
 
-  defp return(struct \\ Fail, error) do
+  defp return(struct, error) do
     fail = struct(struct, error)
     error(fail)
     fail
@@ -350,7 +350,7 @@ defmodule Bonfire.Fail do
 end
 
 defimpl Plug.Exception, for: Bonfire.Fail do
-  def status(%{status: code} = _exception) do
+  def status(%{status: code} = _exception) when is_integer(code) do
     # info(exception, "return right code")
     code
   end

@@ -9,6 +9,14 @@ defmodule Bonfire.FailTest do
     assert %Bonfire.Fail{status: 500} = result
   end
 
+  test "Plug.Exception.status/1 falls back to 500 when the Fail has no status" do
+    assert Plug.Exception.status(%Bonfire.Fail{status: nil}) == 500
+  end
+
+  test "Plug.Exception.status/1 passes an integer status through" do
+    assert Plug.Exception.status(%Bonfire.Fail{status: 404}) == 404
+  end
+
   test "fail/1 with a known error atom returns the correct status" do
     assert %Bonfire.Fail{status: 404, code: :not_found} = Bonfire.Fail.fail(:not_found)
   end
