@@ -54,6 +54,7 @@ defmodule Bonfire.Fail.RuntimeConfig do
           {403, l("This user account is disabled. Please contact the instance administrator.")},
         email_not_confirmed: {403, l("Please confirm your email address first.")},
         not_found: {404, l("%s Not Found.")},
+        recipient_not_found: {422, l("Could not find anyone here to send this to.")},
         user_not_found: {404, l("User not found.")},
         file_too_large: {415, l("This file exceeds the maximum upload size of %s")},
         file_type_not_allowed: {415, l("Files with the format of %s are not allowed")},
