@@ -21,6 +21,15 @@ defmodule Bonfire.FailTest do
     assert %Bonfire.Fail{status: 404, code: :not_found} = Bonfire.Fail.fail(:not_found)
   end
 
+  test "the not found message is \"Not Found\" with nothing to name" do
+    assert %Bonfire.Fail{message: "Not Found"} = Bonfire.Fail.fail(:not_found)
+  end
+
+  test "the not found message names what is given" do
+    assert %Bonfire.Fail{message: "Provider X Not Found"} =
+             Bonfire.Fail.fail(:not_found, "Provider X")
+  end
+
   test "fail/1 with an {:error, string} tuple that has no matching atom returns status 500" do
     result = Bonfire.Fail.fail({:error, "not permitted to follow this group_xyz_no_atom"})
     assert %Bonfire.Fail{status: 500} = result

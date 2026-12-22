@@ -193,13 +193,13 @@ defmodule Bonfire.Fail do
   ## Examples
 
       iex> Bonfire.Fail.get_error(:not_found)
-      {404, "%s Not Found."}
+      {404, "%s Not Found"}
 
       iex> Bonfire.Fail.get_error(404)
-      {:not_found, "%s Not Found."}
+      {:not_found, "%s Not Found"}
       
       iex> Bonfire.Fail.get_error("not_found")
-      {404, "%s Not Found."}
+      {404, "%s Not Found"}
   """
   def get_error(error_term) when is_atom(error_term) do
     list_errors()[error_term]
@@ -276,11 +276,8 @@ defmodule Bonfire.Fail do
   defp show_error_msg(message, extra) when is_binary(extra) or is_nil(extra) do
     show = String.replace(message, "%s", extra || "")
 
-    if show == message do
-      String.trim_trailing("#{show} #{extra}")
-    else
-      show
-    end
+    # trimmed, as a `%s` with nothing to name leaves its space behind
+    String.trim(if show == message, do: "#{show} #{extra}", else: show)
   end
 
   defp show_error_msg(message, extra), do: show_error_msg(message, inspect(extra))
